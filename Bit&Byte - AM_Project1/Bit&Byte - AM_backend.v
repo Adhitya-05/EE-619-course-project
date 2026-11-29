@@ -34,8 +34,8 @@ begin
         o_ready <= 0;
         o_gainA1 <= 0;
         o_gainA2 <= 0;
-        present_sclk <= 0;
-        previous_sclk <= 0;
+        present_sclk <= 1;
+        previous_sclk <= 1;
         risingedge_sclk <= 0;
         wait_counter <= 0;
         state <= 0;
@@ -47,7 +47,7 @@ begin
         //storing the data in the falling edge giving time for the data to settle which came at rising edge
         present_sclk <= i_sclk; //storing the present i_sclk value
         previous_sclk <= present_sclk; //pushing the present_sclk to previous_sclk in the next cycle
-        risingedge_sclk <= (present_sclk == 0 && previous_sclk == 1); //storing the edge in i_sclk
+		risingedge_sclk <= (present_sclk == 1 && previous_sclk == 0); //storing the edge in i_sclk
         case(state) //declaring the states based on wait_counter and bit_counter               
         1:begin //state to wait for 2 cycles when bit_counter reaches 5
               if(wait_counter == 2)
